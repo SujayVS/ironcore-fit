@@ -1,14 +1,16 @@
-# ironcore-fit
-IRONCORE FIT – Full-stack Gym Membership Management System
+# IRONCORE FIT — Gym Membership Management System
+
+Version 2.7, modular source edition. Static HTML, CSS and vanilla JavaScript + Supabase Auth/PostgreSQL. No Node server or build step required.
 
 ## Run locally
-Serve the repository root with VS Code Live Server or `python -m http.server 8000`. The app uses a pinned Supabase browser library from jsDelivr and a public publishable key. Never expose service-role keys.
+```
+python -m http.server 8000 --bind 127.0.0.1
+```
+Open http://127.0.0.1:8000/. Use VS Code Live Server if preferred. Open the whole extracted project directory.
 
-## Portals
-Member: membership requests, workouts, meal ideas, trainer sessions, messages, attendance and support. Trainer: assigned members, plans, sessions and messages. Admin: roster, trainer assignments, membership approvals, plans, attendance, complaints, feedback and notices. All data is stored in Supabase and protected by RLS.
+- [Local setup](LOCAL_SETUP.md)
+- [Step-by-step code walkthrough](docs/CODE_WALKTHROUGH.md)
+- [Database SQL](supabase/)
+- [Production website](https://ironcore-fit.vercel.app/)
 
-## Account setup
-The schema in supabase/schema.sql has already been applied to the dedicated project. Do not rerun it against that database. Public registration creates member accounts only. The project owner must provision staff roles through the trusted Supabase dashboard, after verifying the intended account UUID. Set Authentication > URL Configuration to the production URL and allow the exact production root and recovery callback (?recovery=1). Verify email delivery before the demo.
-
-## Limitations and checks
-No payment processing; approved memberships last 30 days. Messaging uses manual refresh, not live subscriptions. No QR check-in or video calls. Photos and fonts load from external sources with visual fallbacks. JavaScript syntax and anonymous plan retrieval passed; live browser, email callback and authenticated multi-role flows remain unverified. Use fictional demo accounts and no real member data.
+This local edition connects to the existing hosted database. Use authorized demo accounts. No private credentials are included. The demo payment and attendance QR-style images are decorative and no real payments are processed. The scripts preserve the original role logic and Supabase integration; production remains on main.

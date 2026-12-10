@@ -1,0 +1,11 @@
+.auth{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100svh - 82px)}
+.auth-visual{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:end;padding:9%;min-height:480px;background:#212121}
+.auth-visual:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#101010 3%,#10101044 90%),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85') center/cover}
+.auth-visual h2{font:800 clamp(55px,7vw,110px)/.86 var(--head);text-transform:uppercase;margin:15px 0}
+.auth-form{width:min(430px,86%);margin:auto;padding:48px 0}
+.auth-form h1{font:700 50px/1 var(--head);margin:12px 0 20px;text-transform:uppercase}
+.field{display:grid;gap:6px;margin:13px 0;color:#dedede;font-size:13px;font-weight:500}
+input,select,textarea{width:100%;min-width:0;border:1px solid #484848;border-radius:5px;background:#111;color:var(--white);padding:12px 13px;min-height:44px}
+textarea{min-height:100px;resize:vertical}
+.auth-form form button{width:100%;margin-top:12px}
+.notice{padding:13px 16px;border-left:3px solid var(--orange);background:#38241b;color:#ffd0bc;font-size:13px;margin:14px 0}

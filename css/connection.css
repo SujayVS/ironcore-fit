@@ -1,0 +1,5 @@
+.connection-status{font-size:12px;color:#b2b2b2;margin:10px 0;min-height:20px}
+.connection-status[data-failed="true"]{color:#ffb699}
+.page-loading{padding:24px;color:#b2b2b2}
+.hero h1{font-family:"Arial Narrow",Impact,"Barlow Condensed",sans-serif}
+

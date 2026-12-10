@@ -1,0 +1,8 @@
+"use strict";
+// Login, registration and password recovery screens.
+// Loaded in order by index.html; shared lexical state is in core/state.js.
+
+function authPage(mode){
+  let reg=mode==="register",reset=mode==="forgot",update=mode==="reset";
+  return siteHeader()+'<main class="auth" id="main"><section class="auth-visual"><div class="eyebrow">YOUR GYM. YOUR WORKSPACE.</div><h2>MAKE<br>TIME FOR<br><span class="accent">MOVEMENT.</span></h2></section><section class="auth-form"><div class="eyebrow">ACCOUNT ACCESS</div><h1>'+(reg?"Create account":reset?"Reset password":update?"New password":"Welcome back")+'</h1><p class="muted">'+(reg?"Register as a gym member.":reset?"Request a password reset email.":update?"Choose a new password.":"Sign in to your authorized workspace.")+'</p>'+form(mode,(reg?field("Full name","name","text",'maxlength="100" autocomplete="name"'):"")+(update?"":field("Email address","email","email",'autocomplete="email" maxlength="254"'))+(reset?"":field("Password","password","password",'minlength="8" maxlength="128" autocomplete="'+(reg||update?"new-password":"current-password")+'"')),reg?"CREATE ACCOUNT":reset?"SEND RESET EMAIL":update?"UPDATE PASSWORD":"SIGN IN")+'<p>'+(!reset&&!update&&!reg?link("Forgot password?","forgot","textlink"):"")+'</p><p class="muted">'+(reg?"Already registered? ":reset||update?"Return to ":"New here? ")+link(reg||reset||update?"Sign in":"Create a member account",reg||reset||update?"login":"register","textlink")+'</p><div class="notice">Trainer and admin access is assigned by authorized management. Never share your password.</div></section></main>'+footer()
+}
