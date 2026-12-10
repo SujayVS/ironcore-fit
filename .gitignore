@@ -1,0 +1,19 @@
+# Local credentials and machine-specific files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Dependency and build caches
+node_modules/
+dist/
+.cache/
+.vercel/
+.supabase/
+supabase/.temp/
+supabase/.branches/
+# Editors and operating systems
+.vscode/settings.local.json
+.DS_Store
+Thumbs.db
+*.log
