@@ -60,7 +60,7 @@ async function dashboard(){
     const active=activeMembership(m);
     const next=a.find(x=>x.status==="Confirmed");
     cards=stat("Membership",active?"Active":m.some(x=>x.status==="Pending")?"Pending":"No plan",active?planName(p,active.plan_id):"View plans")+stat("Activities",w.filter(x=>x.done).length+" / "+w.length,"Completed / scheduled")+stat("Next session",next?date(next.scheduled_at):"None",next?time(next.scheduled_at):"Book a trainer");
-    lower=expiryNotice(m)+grid(card("Workout activity",progress(w)),card("Coming up",rows(a.filter(x=>x.status!=="Cancelled").slice(0,3),x=>row("<strong>"+esc(x.topic)+"</strong><p class='muted'>"+esc(time(x.scheduled_at))+"</p>",tag(x.status)))+link("Open appointments","appointments","textlink")))
+    lower=rewardPanel(await renewalReward())+expiryNotice(m)+grid(card("Workout activity",progress(w)),card("Coming up",rows(a.filter(x=>x.status!=="Cancelled").slice(0,3),x=>row("<strong>"+esc(x.topic)+"</strong><p class='muted'>"+esc(time(x.scheduled_at))+"</p>",tag(x.status)))+link("Open appointments","appointments","textlink")))
   }else if(role==="trainer"){
     const [a,w,ap]=await Promise.all([assignments(),list("workouts"),list("appointments",q=>q.gte("scheduled_at",new Date().toISOString()).order("scheduled_at"))]);
     cards=stat("Assigned members",a.length,"Your roster")+stat("Requests",ap.filter(x=>x.status==="Requested").length,"Awaiting confirmation")+stat("Activities",w.filter(x=>x.done).length,"Completed by members");

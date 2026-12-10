@@ -63,7 +63,7 @@ document.addEventListener("click",e=>{
       await change("shared_plans",num,{
         active:flag==="true"
       })
-    }else if(act==="toggle-plan"){
+    }else if(act==="goal-toggle"){await change("member_goals",num,{completed:flag==="true"})}else if(act==="goal-delete"){must(await db.from("member_goals").delete().eq("id",id))}else if(act==="toggle-plan"){
       await change("plans",num,{
         active:flag==="true"
       })
@@ -182,7 +182,7 @@ document.addEventListener("submit",e=>{
       await add("shared_plans",{
         kind:id,title:v.title,slot:id==="Meal"?v.slot:null,details:v.details
       })
-    }else if(kind==="announcement"){
+    }else if(kind==="goal"){if(profile.role!=="member")throw Error("Member access required.");await add("member_goals",{member_id:profile.id,title:v.title,note:v.note||""})}else if(kind==="announcement"){
       await add("announcements",{
         body:v.body
       })

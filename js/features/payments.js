@@ -16,12 +16,12 @@ function demoCode(){
   return '<svg class="demo-code" viewBox="0 0 25 25" role="img" aria-label="Decorative non-scannable demo code"><rect width="25" height="25" fill="white"/>'+cells+[[2,2],[16,2],[2,16]].map(([x,y])=>'<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="#171717"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="white"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#171717"/>').join("")+'<rect x="1" y="10" width="23" height="5" fill="#ff642f"/><text x="12.5" y="13" font-family="Arial,sans-serif" font-size="2.1" font-weight="bold" text-anchor="middle" fill="#111">DEMO ONLY</text></svg>'
 }
 function paymentLine(x){
-  return x.demo_payment_ref?'<p class="demo-meta"><strong>Simulated checkout · '+money(x.demo_amount)+'</strong><br>Demo ref: '+esc(x.demo_payment_ref)+'</p>':'<p class="muted">No simulated checkout recorded (earlier request).</p>'
+  return x.demo_payment_ref?'<p class="demo-meta"><strong>Simulated checkout · '+money(x.demo_amount)+'</strong>'+(x.renewal_discount_pct===10?'<br><span class="tag good">10% renewal reward</span> Original: '+money(x.demo_list_price)+' · Saved '+money(x.demo_list_price-x.demo_amount):"")+'<br>Demo ref: '+esc(x.demo_payment_ref)+'</p>':'<p class="muted">No simulated checkout recorded (earlier request).</p>';
 }
 function checkoutScreen(stage="scan",record=null){
   if(!checkoutDialog||!checkoutPlan)return;
   const p=checkoutPlan,header='<div class="checkout-top"><div><div class="eyebrow">IRONCORE FIT / TEST MODE</div><h2 id="checkout-title">Demo payment gateway</h2></div>'+btn("Close","demo-close","","ghost small")+'</div><div class="demo-warning">SIMULATION ONLY · NO REAL MONEY · NOT A PAYMENT RECEIPT</div>';
-  let body='<div class="checkout-total"><div><span class="muted">Selected membership</span><strong>'+esc(p.name)+'</strong></div><strong class="price">'+money(p.price)+'</strong></div>';
+  let body='<div class="checkout-total"><div><span class="muted">Selected membership</span><strong>'+esc(p.name)+'</strong></div><strong class="price">'+money(stage==="success"&&record?record.demo_amount:rewardPrice(p.price,p.reward))+'</strong></div>'+(stage==="success"&&record?'':rewardPriceLine(p.price,p.reward));
   if(stage==="scan")body+='<div class="qr-panel">'+demoCode()+'<strong>Mock QR scanner</strong><span class="muted">Decorative code — not scannable. Do not use a banking app.</span></div><div class="actions">'+btn("Simulate scan","demo-scan")+btn("Cancel checkout","demo-close","","ghost")+'</div>';
   else if(stage==="confirm")body+='<div class="demo-result"><div class="eyebrow">SIMULATED SCAN COMPLETE</div><h3>Choose a test outcome</h3><p class="muted">No bank, card, UPI ID, PIN or OTP is requested.</p></div><div class="actions">'+btn("Simulate success","demo-success")+btn("Simulate failure","demo-fail","","ghost")+'</div>';
   else if(stage==="failed")body+='<div class="demo-result"><h3>Demo payment failed</h3><p class="muted">No new membership request or payment record was created.</p></div><div class="actions">'+btn("Try again","demo-retry")+btn("Cancel","demo-close","","ghost")+'</div>';
@@ -38,7 +38,7 @@ async function openCheckout(id){
   try{
     const p=must(await deadline(db.from("plans").select("id,name,price,active").eq("id",Number(id)).single(),8000));
     if(!p.active)throw Error("This plan is no longer available.");
-    checkoutPlan=p;
+    checkoutPlan={...p,reward:await renewalReward()};
     if(!checkoutDialog){
       checkoutDialog=document.createElement("dialog");
       checkoutDialog.className="demo-checkout";
@@ -84,7 +84,7 @@ async function demoAction(act){
   try{
     const rec=must(await db.from("memberships").insert({
       member_id:profile.id,plan_id:checkoutPlan.id
-    }).select("id,demo_payment_ref,demo_amount,status").single());
+    }).select("id,demo_payment_ref,demo_amount,status,demo_list_price,renewal_discount_pct,reward_month").single());
     checkoutScreen("success",rec);
     await render()
   }catch(e){

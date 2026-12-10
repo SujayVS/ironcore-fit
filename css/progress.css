@@ -1,0 +1,21 @@
+
+/* v2.8 loyalty and progress tracking */
+.reward-card{margin:18px 0;border-color:#ff642f70;background:linear-gradient(130deg,#29201b,#15171b 65%)}
+.reward-header,.reward-meter-label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reward-header h2{font-size:clamp(20px,3vw,30px);margin:5px 0;color:var(--white)}
+.reward-emblem{font:800 38px/1 var(--head);color:var(--orange);border:1px solid #ff642f66;background:#ff642f16;padding:12px;border-radius:10px}
+.reward-meter-label{font-size:12px;color:var(--muted);margin-top:16px}
+.reward-card .progress{margin:8px 0 12px;height:13px}
+.reward-card .progress i{background:linear-gradient(90deg,#ff642f,#ffae77)}
+.reward-price{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#ffb38e;font-size:14px}
+.reward-price s{color:var(--muted)}
+.reward-price strong{font-size:20px}
+.progress-history{display:flex;align-items:flex-end;gap:12px;margin:30px 0 12px}
+.progress-week{min-width:0;flex:1;text-align:center;font-size:10px;color:var(--muted)}
+.progress-columns{height:126px;display:flex;gap:6px;align-items:flex-end;justify-content:center}
+.progress-column{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;flex:1;height:100%;max-width:30px}
+.progress-column span{font-size:11px;color:var(--white);line-height:1.1;margin-bottom:4px}
+.progress-column i{display:block;width:100%;max-height:100px;min-height:0;border-radius:4px 4px 0 0;background:#ff642f}
+.progress-column.activities i{background:#69bd85}
+.legend-visit{color:#ff642f}.legend-activity{color:#69bd85}
+@media(max-width:600px){.progress-history{gap:5px}.progress-columns{gap:3px}.reward-emblem{font-size:27px}}

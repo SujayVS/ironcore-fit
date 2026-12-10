@@ -3,7 +3,7 @@
 // Loaded in order by index.html; shared lexical state is in core/state.js.
 
 const routes={
-  dashboard,membership,members,workouts,meals,appointments,messages,attendance,support,plans:catalogue,announcements
+  dashboard,membership,members,workouts,meals,appointments,messages,attendance,support,plans:catalogue,announcements,progress:progressTracker
 };
 async function render(){
   const n=++version,route=current();
