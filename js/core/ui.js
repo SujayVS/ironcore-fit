@@ -25,7 +25,7 @@ const field=(label,name,type="text",extra="")=>'<label class="field">'+esc(label
 const area=(label,name)=>'<label class="field">'+esc(label)+'<textarea name="'+name+'" required maxlength="1000"></textarea></label>';
 const select=(label,name,items)=>'<label class="field">'+esc(label)+'<select name="'+name+'" required><option value="">Select…</option>'+items.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join("")+'</select></label>';
 const form=(kind,body,label)=>'<form data-form="'+kind+'">'+body+'<button type="submit">'+esc(label)+'</button></form>';
-const stat=(label,value,detail)=>'<article class="card"><div class="stat-label">'+esc(label)+'</div><div class="stat-value">'+esc(value)+'</div><div class="stat-label">'+esc(detail)+'</div></article>';
+const stat=(label,value,detail)=>'<article class="card ic-stat-card"><div class="ic-stat-icon">'+visualStatIcon(label)+'</div><div class="stat-label">'+esc(label)+'</div><div class="stat-value">'+esc(value)+'</div><div class="stat-label">'+esc(detail)+'</div></article>';
 function toast(s){
   toastEl.textContent=s;
   toastEl.hidden=false;
